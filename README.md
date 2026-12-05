@@ -40,9 +40,9 @@ Thuật toán khôi phục lại các nguồn gốc từ dữ liệu quan sát �
    ```bash
    pip install numpy matplotlib scipy
    ```
-3. Chạy chương trình (thay `ten_file_code.py` bằng tên file `.py` của nhóm):
+3. Chạy chương trình:
    ```bash
-   python ten_file_code.py
+   python ICA.py
    ```
 
 ## Kết quả
