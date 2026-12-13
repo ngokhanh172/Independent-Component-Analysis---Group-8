@@ -74,30 +74,35 @@ W = Rotate_Matrix(opt_theta) @ D_inv_sqrt @ Q_T #Unmixing matrix
 
 S_rec = X_star @ W.T  # Recovered source signals (standardized)
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.2))
+if __name__ == "__main__":
+    print(f"Optimal theta (shifted) = {opt_theta:.4f} rad ({np.degrees(opt_theta):.2f} deg)")
+    print("Estimated unmixing matrix W:\n", np.round(W, 4))
+    print("Product W @ A:\n", np.round(W @ A, 4))
 
-# Left: Recovered signal 1 vs Original source S1
-ax1.plot(t, S[:, 0], color='#2b4595', linestyle='--', linewidth=1.2, label='Original S1')
-ax1.plot(t, S_rec[:, 0], color='#d62728', linewidth=1.2, label='Recovered 1')
-ax1.set_title(r'$\mathbf{s_1}$', fontweight='bold')
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.2))
 
-# Right: Recovered signal 2 vs Original source S2
-ax2.plot(t, S[:, 1], color='#2b4595', linestyle='--', linewidth=1.2, label='Original S2')
-ax2.plot(t, S_rec[:, 1], color='#d62728', linewidth=1.2, label='Recovered 2')
-ax2.set_title(r'$\mathbf{s_2}$', fontweight='bold')
+    # Left: Recovered signal 1 vs Original source S1
+    ax1.plot(t, S[:, 0], color='#2b4595', linestyle='--', linewidth=1.2, label='Original S1')
+    ax1.plot(t, S_rec[:, 0], color='#d62728', linewidth=1.2, label='Recovered 1')
+    ax1.set_title(r'$\hat{s}_1^*$', fontweight='bold')
 
-# Format axes to match Figure 9.14 in the Book
-for ax in (ax1, ax2):
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2, 2)
-    ax.set_xticks([0, 5, 10])
-    ax.set_yticks([-2, 0, 2])
-    ax.set_xlabel('t-axis', fontweight='bold')
-    ax.tick_params(direction='in', top=True, right=True, labelsize=10)
-    for label in ax.get_xticklabels() + ax.get_yticklabels():
-        label.set_fontweight('bold')
-    ax.grid(True, color='lightgray', linewidth=0.7)
-    ax.legend(loc='upper right', fontsize=8)
+    # Right: Recovered signal 2 vs Original source S2
+    ax2.plot(t, S[:, 1], color='#2b4595', linestyle='--', linewidth=1.2, label='Original S2')
+    ax2.plot(t, S_rec[:, 1], color='#d62728', linewidth=1.2, label='Recovered 2')
+    ax2.set_title(r'$\hat{s}_2^*$', fontweight='bold')
 
-plt.tight_layout()
-plt.show()
+    # Format axes
+    for ax in (ax1, ax2):
+        ax.set_xlim(0, 10)
+        ax.set_ylim(-2, 2)
+        ax.set_xticks([0, 5, 10])
+        ax.set_yticks([-2, 0, 2])
+        ax.set_xlabel('t-axis', fontweight='bold')
+        ax.tick_params(direction='in', top=True, right=True, labelsize=10)
+        for label in ax.get_xticklabels() + ax.get_yticklabels():
+            label.set_fontweight('bold')
+        ax.grid(True, color='lightgray', linewidth=0.7)
+        ax.legend(loc='upper right', fontsize=8)
+
+    plt.tight_layout()
+    plt.show()
